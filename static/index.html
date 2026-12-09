@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogScope — Offline Log Triage</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="aurora"></div>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">logscope</span>
+    <span class="brand-name">LOGSCOPE</span>
+    <span class="brand-sub">offline log triage</span>
+  </div>
+  <div class="topbar-right"><span id="status" class="status">ready</span></div>
+</header>
+<main>
+  <section class="card">
+    <h2>Ingest logs</h2>
+    <div class="row">
+      <button id="loadSample" class="ghost">Load sample</button>
+      <button id="runTriage" class="primary">Triage</button>
+      <label>Bucket (s) <input id="bucket" type="number" value="60" min="1"></label>
+    </div>
+    <textarea id="logText" rows="14" spellcheck="false" placeholder="Paste logs (JSON lines or text)..."></textarea>
+  </section>
+
+  <section class="grid" id="summarySection" hidden>
+    <div class="card">
+      <h2>Summary</h2>
+      <div class="stats">
+        <div class="stat"><span class="k">Events</span><span class="v" id="sEvents">—</span></div>
+        <div class="stat"><span class="k">Templates</span><span class="v" id="sTmpl">—</span></div>
+        <div class="stat"><span class="k">Anomalies</span><span class="v bad" id="sAnom">—</span></div>
+        <div class="stat"><span class="k">Traces</span><span class="v" id="sTraces">—</span></div>
+      </div>
+      <div id="levelTotals" class="levels"></div>
+    </div>
+    <div class="card">
+      <h2>Anomalies</h2>
+      <div id="anomalies" class="findings"></div>
+    </div>
+  </section>
+
+  <section class="card" id="timelineSection" hidden>
+    <h2>Timeline heatmap (time × level)</h2>
+    <canvas id="heatCanvas" width="900" height="200"></canvas>
+  </section>
+
+  <section class="card" id="tmplSection" hidden>
+    <h2>Templates (top)</h2>
+    <div id="templates" class="tmpl-list"></div>
+  </section>
+
+  <section class="card" id="traceSection" hidden>
+    <h2>Traces</h2>
+    <div id="traces" class="tmpl-list"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
+EOF
+echo written
