@@ -50,5 +50,3 @@ textarea { width: 100%; background: rgba(0,0,0,.4); border: 1px solid var(--bord
 .tmpl .head { display: flex; justify-content: space-between; color: var(--accent-2); }
 .tmpl .body { color: var(--muted); font-size: 11px; margin-top: 4px; word-break: break-all; }
 @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2,1fr); } main { padding: 12px; } }
-EOF
-echo written

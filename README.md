@@ -1,20 +1,40 @@
-# LogScope — Offline Log Triage
+# LogScope
 
-Offline-first log triage: template mining (Drain-style), statistical anomaly
-detection, trace correlation, timeline heatmaps. Zero runtime dependencies.
+Offline log triage.
 
-## Run
+One Node process. Zero npm dependencies. Zero network calls.
+
+## What it does
+
+Template mining (Drain-style), statistical anomaly detection, and trace correlation — with explainable root-cause ranking and timeline heatmaps.
+
+## Visual proof
+
+![LogScope dashboard](docs/screenshots/overview.png)
+
+## Quick start
 
 ```bash
-node src/cli.js serve --port 8070
-# open http://127.0.0.1:8070
+cd logscope
+npm test           # 3 tests, node --test
+npm run lint       # syntax check
+npm start          # http://127.0.0.1:8070
 ```
 
-## Tests
-```bash
-npm test
-```
+## Key features
 
-## World-first capability
-Offline log template mining + statistical (z-score) anomaly detection with
-explainable root-cause ranking and trace correlation — no ML, no cloud.
+- Paste a log sample or load the demo ingest
+- Drain-style template mining to cluster similar lines
+- Z-score statistical anomaly detection with per-anomaly explainability
+- Trace correlation across structured identifiers
+- Timeline heatmap of anomalies and templates
+- Severity and anomaly filters
+- Light and dark themes, 360px layout, strict CSP
+
+## Why it matters
+
+No ML, no cloud. Pure statistical (z-score) anomaly detection with explainable root-cause ranking — so you can see exactly which lines and templates are outliers.
+
+## License
+
+MIT
