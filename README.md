@@ -1,19 +1,6 @@
 # LogScope
 
-Offline log triage.
-
-![tests](https://img.shields.io/badge/tests-3%20passing-brightgreen)
-![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
-![network](https://img.shields.io/badge/network-offline-lightgrey)
-![license](https://img.shields.io/badge/license-MIT-green)
-
-One Node process. Zero npm dependencies. Zero network calls.
-
-## What it does
-
-Template mining (Drain-style), statistical anomaly detection, and trace correlation — with explainable root-cause ranking and timeline heatmaps.
-
-## Visual proof
+Offline log triage. Built for SREs and developers who need to find anomalies in logs without sending data to cloud services.
 
 ![LogScope dashboard](docs/screenshots/overview.png)
 
@@ -26,6 +13,19 @@ npm run lint       # syntax check
 npm start          # http://127.0.0.1:8070
 ```
 
+Expected: a local dashboard opens with Drain-style template mining and anomaly detection.
+
+## Why it exists
+
+No ML, no cloud. Pure statistical (z-score) anomaly detection with explainable root-cause ranking — so you can see exactly which lines and templates are outliers, and why.
+
+## Who it's for
+
+- SREs triaging production logs
+- Developers debugging intermittent issues
+- Teams who need offline log analysis (no cloud, no data transfer)
+- Anyone who wants explainable anomaly detection, not black-box ML
+
 ## Key features
 
 - Paste a log sample or load the demo ingest
@@ -36,12 +36,24 @@ npm start          # http://127.0.0.1:8070
 - Severity and anomaly filters
 - Light and dark themes, 360px layout, strict CSP
 
-## Why it matters
+## Badges
+
+![tests](https://img.shields.io/badge/tests-3%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+## Documentation
+
+- `docs/` — log mining guide, anomaly detection method
 
 ## Contributing
-See CONTRIBUTING.md.
 
-No ML, no cloud. Pure statistical (z-score) anomaly detection with explainable root-cause ranking — so you can see exactly which lines and templates are outliers.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
 
 ## License
 
